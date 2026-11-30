@@ -248,7 +248,7 @@ def _call_llm(messages, s):
         if response.status_code in (429, 500, 502, 503) and attempt < 4:
             header = response.headers.get("retry-after")
             wait = float(header) if header and header.replace(".", "", 1).isdigit() else 2 ** attempt * 2
-            if wait > 300:
+            if wait > 60:
                 # A long wait usually means a daily limit. Fail now rather than hang for hours.
                 raise RuntimeError(f"The language model is rate limited for about {wait / 60:.0f} more minutes. "
                                    "Try again later or switch to a model with a higher limit.")

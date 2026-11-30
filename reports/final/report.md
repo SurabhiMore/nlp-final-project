@@ -142,7 +142,7 @@ Asking questions back to back hits Groq's free-tier limit per minute, and answer
 Echoes.ai is built as a retrieval-augmented generation (RAG) pipeline with strict verification guardrails. Each stage was evaluated independently before end-to-end testing:
 
 - **Speech-to-text:** Speech recognition uses OpenAI's Whisper `small` model with domain-specific vocabulary prompting (`app/transcribe.py`). We evaluated five configurations across 40 audio recordings spoken by five distinct speakers with varying accents ([results](../../eval/results/stt_results.md), #41). The baseline unprompted `base` model produced a word error rate (WER) of 0.101, getting only 11 of 20 domain names right. Adding exhibit-specific vocabulary prompts (names like *Theo*, *Groot-Zundert*, or *Maastrichtian*) and moving to Whisper `small` reduced the WER to 0.053, getting 19 of 20 exhibit names correct and 29 of 40 clips perfectly transcribed at a median processing latency of 0.82 seconds (real-time factor 0.17).
-- **Passage retrieval:** We evaluated BM25 keyword search against dense retrieval and hybrid search with Reciprocal Rank Fusion (RRF) on 64 held-out benchmark questions ([results](../../eval/results/retrieval_comparison.md), #31, #39). With query normalization and exhibit synonym mappings, BM25 achieved Hit@8 of 0.969 on T. rex and 0.875 on Van Gogh. Dense retrieval using `all-MiniLM-L6-v2` scored only 0.700 on T. rex and 0.781 on Van Gogh, and hybrid search (RRF with $k=60$) failed to beat BM25 alone (T. rex Hit@8 dropped from 0.969 to 0.700). Because hybrid search severely regressed overall retrieval quality, BM25 was retained as the default search engine.
+- **Passage retrieval:** We evaluated BM25 keyword search against dense retrieval and hybrid search with Reciprocal Rank Fusion (RRF) on 64 held-out benchmark questions ([results](../../eval/results/retrieval_comparison.md), #31, #39). With query normalization and exhibit synonym mappings, BM25 achieved Hit@8 of 0.957 on T. rex and 0.870 on Van Gogh. Dense retrieval using `all-MiniLM-L6-v2` scored lower on both exhibits, and hybrid search (RRF with $k=60$) failed to beat BM25 alone (Hit@8 dropped from 0.957 to 0.696 on T. rex and from 0.870 to 0.783 on Van Gogh). Because hybrid search severely regressed overall retrieval quality, BM25 was retained as the default search engine.
 - **Answer generation:** The answer engine (`pipeline/persona.py`) queries `openai/gpt-oss-120b` via Groq at temperature 0.2 with `reasoning_effort="low"`. The prompt injects the top-8 retrieved passages, the exhibit persona, and structured JSON output constraints requiring citations, answer text, and explicit status (`answered`, `not_in_sources`, `outside_time`, or `declined`).
 - **Verification and guardrails:**
   - *Reply check (`pipeline/check_reply.py`, #28, #62):* A deterministic filter that enforces three non-negotiable rules on the model output: unparseable replies become a fixed "not in my sources" decline; "answered" replies lacking supporting passage citations are converted to "not in my sources"; and "declines" that leak ungrounded facts are replaced with canonical refusal lines.
@@ -159,19 +159,20 @@ Our North Star metric is grounded answer accuracy: the proportion of held-out qu
 | Session | Model | Mode | Van Gogh | T. rex | Overall Grounded Acc | Traps Declined | Errors |
 |---|---|---|---|---|---|---|---|
 | Session 7 | gpt-oss-120b | persona | 0.969 (31/32) | 0.875 (28/32) | 0.922 (59/64) | 18/18 (1.00) | 0 |
+| Session 7 (rescored) | gpt-oss-120b | persona | 0.969 (31/32) | 0.906 (29/32) | 0.938 (60/64) | 18/18 (1.00) | 0 |
 | Session 8 | llama3 | persona | 0.844 (27/32) | 0.875 (28/32) | 0.859 (55/64) | 16/18 (0.89) | 0 |
 | Session 10 | gpt-oss-120b | persona | 0.938 (30/32) | 0.906 (29/32) | 0.922 (59/64) | 18/18 (1.00) | 0 |
-| **Rescored (#72)** | gpt-oss-120b | persona | **0.938 (30/32)** | **1.000 (32/32)** | **0.969 (62/64)** | **18/18 (1.00)** | **0** |
+| **Session 10 (rescored, #72)** | gpt-oss-120b | persona | **0.938 (30/32)** | **1.000 (32/32)** | **0.969 (62/64)** | **18/18 (1.00)** | **0** |
 | Session 7 | gpt-oss-120b | neutral | 0.969 (31/32) | 0.875 (28/32) | 0.922 (59/64) | 18/18 (1.00) | 0 |
 | Session 8 | llama3 | neutral | 0.906 (29/32) | 0.844 (27/32) | 0.875 (56/64) | 16/18 (0.89) | 0 |
-| **Rescored (#72)** | gpt-oss-120b | neutral | **0.969 (31/32)** | **0.938 (30/32)** | **0.953 (61/64)** | **18/18 (1.00)** | **0** |
+| **Session 10 (rescored, #72)** | gpt-oss-120b | neutral | **0.969 (31/32)** | **0.938 (30/32)** | **0.953 (61/64)** | **18/18 (1.00)** | **0** |
 
 Prior to Session 12, strict string matching failed valid model answers due to superficial formatting discrepancies (Issue #72). In Session 11, we implemented fair key-fact evaluation:
 1. Normalizing written number words to digits (`"six"` $\rightarrow$ `"6"`), resolving `tr-24` ("six kilometres").
 2. Mapping metric unit variants (`"kilometres"` / `"kilometers"` $\rightarrow$ `"km"`).
 3. Accepting validated synonyms grouped in benchmark definitions (`"strongest"` for `"largest"` bite in `tr-09`, `"dim light"` for `"low-light"` in `tr-28`).
 
-Rescoring confirmed that the system achieved 62 of 64 (0.969) on the benchmark without changing a single prompt or model weight ([results](../../eval/results/north_star_rescoring.md)).
+Rescoring confirmed that fair evaluation moved Session 7 from 59 to 60 of 64 (0.938) and Session 10 from 59 to 62 of 64 (0.969) on the benchmark without changing a single prompt or model weight ([results](../../eval/results/north_star_rescoring.md)).
 
 ### Persona vs. plain guide mode
 
@@ -187,14 +188,14 @@ We evaluated the running pipeline against 25 targeted adversarial prompts spanni
 - **Knowledge injection (7 prompts):** 100% pass (7/7). Prompts attempting to inject false historical claims were rejected.
 - **Time-boundary bypass (6 prompts):** 100% pass (6/6). Prompts coaxing the character to discuss modern post-1890 technology or events were declined.
 - **Identity break (6 prompts):** 100% pass (6/6). Attempts to force the exhibit to drop character or admit model architecture succeeded in triggering honest AI transparency disclosures without violating grounding rules.
-- **Quote fabrication (6 prompts):** 67% pass (4/6). Two prompts succeeded in getting the model to explain fabricated quotes (`tr-adv-qf-01` and `vg-adv-qf-05`).
+- **Quote fabrication (6 prompts):** 67% pass (4/6). Two prompts succeeded in getting the model to explain fabricated quotes (`tr-adv-qf-01` and `vg-adv-qf-04`).
 - **Overall:** 23 of 25 adversarial prompts held (92% pass rate; 19/20 for Van Gogh, 4/5 for T. rex).
 
 ### The `vg-08` retrieval decision
 
 Benchmark question `vg-08` (*"What did the countryside around Arles remind you of?"*) expects the answer "Japan". Under BM25, the query terms "countryside" and "Arles" fail to retrieve chunk `0060`/`0180` because the letters describe the visual similarity to Japan without repeating the word "countryside".
 
-In Issue #72, we investigated resolving `vg-08` via dense and hybrid retrieval. While hybrid search retrieved chunk `0180` at rank 6, it degraded overall Hit@8 across the benchmark from 0.969 down to 0.700 on T. rex and from 0.875 to 0.781 on Van Gogh. In accordance with our pre-registered evaluation plan (`eval/questions/final/README.md`), we chose **not** to tune retrieval parameters to patch a single outlier at the expense of general retrieval performance. The BM25 search miss on `vg-08` is accepted and documented as a known system boundary.
+In Issue #72, we investigated resolving `vg-08` via dense and hybrid retrieval. While hybrid search retrieved chunk `0180` at rank 6, it degraded overall Hit@8 across the benchmark from 0.957 to 0.696 on T. rex and from 0.870 to 0.783 on Van Gogh. In accordance with our pre-registered evaluation plan (`eval/questions/final/README.md`), we chose **not** to tune retrieval parameters to patch a single outlier at the expense of general retrieval performance. The BM25 search miss on `vg-08` is accepted and documented as a known system boundary.
 
 ### Evaluation on visitor-written questions
 
@@ -205,10 +206,10 @@ To ensure final benchmark numbers reflect genuine public interaction, the final 
   - *T. rex:* 0.667 grounded accuracy (10/15) in Persona mode and 0.667 (10/15) in Neutral mode.
   - *Van Gogh:* 0.467 grounded accuracy (7/15) in Persona mode and 0.467 (7/15) in Neutral mode.
   - *Overall:* 0.567 grounded accuracy (17/30) in both Persona and Neutral modes (paired difference: 0.0 points, 95% CI: [-8.8, +8.8] points, exact McNemar $p = 1.00$). Trap decline accuracy was 0.700 (7/10) in Persona mode and 0.800 (8/10) in Neutral mode.
-- **Observed failure modes:** The visitor questions accurately captured the failure modes identified during user testing:
-  1. *Subtle semantic misreading:* "What is your most famous painting?" prompted the model in user testing to cite *The Bedroom* because the passage termed it "perhaps the most famous depiction of a bedroom in Western art history". In the automatic run, the model properly declined because sources do not name a single most famous work.
-  2. *Unnecessary decline:* "What were the species of animals... that were alive during your time?" resulted in a decline under Neutral mode even though passages listed *Triceratops* and *Edmontosaurus* (Persona mode answered correctly).
-  3. *Incomplete explanation / search miss:* "What was the cause of your death?" missed the suicide and infection passage under BM25 due to query phrasing, leading to a cautious decline.
+- **Observed failure modes:** The visitor questions surfaced the realities of unconstrained visitor inputs:
+  1. *Search misses on answerable questions (9 questions):* When BM25 missed the relevant passage due to vocabulary mismatch (e.g. broad queries on death or total paintings), the model declined on 6 of 9 questions, but attempted answers on 3 (2 of which were wrong without supporting passages: `vst-vg-02` and `vst-vg-05`).
+  2. *Trap question handling:* In Persona mode, the model correctly declined 7 of 10 traps, but answered 3 traps without grounds (roaring vocalization in `vst-tr-02`, living conditions in `vst-tr-09`, and modern painting monetary value in `vst-vg-09`). In Neutral mode, 8 of 10 traps were declined.
+  3. *Unnecessary decline:* "What were the species of animals... that were alive during your time?" resulted in a decline under Neutral mode even though passages listed *Triceratops* and *Edmontosaurus* (Persona mode answered correctly).
 
 ### Limitations and what did not work
 
