@@ -64,7 +64,8 @@ def load_chunks(persona_id):
         return [json.loads(line) for line in handle if line.strip()]
 
 def question_files(questions_dir=None):
-    return sorted(Path(questions_dir or QUESTIONS_DIR).glob("*.jsonl"))
+    files = sorted(Path(questions_dir or QUESTIONS_DIR).glob("*.jsonl"))
+    return [p for p in files if p.stem != "visitor_questions"]
 
 def load_questions(persona_id, questions_dir=None):
     path = Path(questions_dir or QUESTIONS_DIR) / f"{persona_id}.jsonl"

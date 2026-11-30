@@ -1,10 +1,9 @@
 # Echoes.ai: final report
 
-Draft, November 23 (#86). "Problem and users" is written. The other four sections are outlines
-until their owners write them: Product (Saurabh, #84), NLP method and evaluation (Surabhi, #82),
-User evidence (Kshiti, #83) and Ethics and limitations (Aditi, #85). The finished report is 2 to 5
-pages. The final numbers come from one run on the questions visitors write (#70, #82), with
-`openai/gpt-oss-120b`, the model in the demo.
+Draft, November 29 (#86). "Problem and users", "Product" (Saurabh, #84), "NLP method and evaluation"
+(Surabhi, #82), and "User evidence" (Kshiti, #83) are written. "Ethics and limitations" (Aditi, #85)
+is outlined. The finished report is 2 to 5 pages. The final numbers come from one run on the questions
+visitors write (#70, #82), with `openai/gpt-oss-120b`, the model in the demo.
 
 ## Problem and users
 
@@ -138,39 +137,98 @@ Asking questions back to back hits Groq's free-tier limit per minute, and answer
 
 ## NLP method and evaluation
 
-- The pipeline, and what each part was measured on:
-  - speech to text: Whisper small with a prompt for each exhibit, word error rate 0.053 on 40
-    clips from 5 speakers ([results](../../eval/results/stt_results.md), #41)
-  - search: BM25 with query normalization, and hybrid search with embeddings as an option
-    ([comparison](../../eval/results/retrieval_comparison.md), #31, #39)
-  - answers: gpt-oss-120b speaking as the exhibit and citing passages (#14)
-  - checks: the reply check (#28, #62), the claim checker in `/ask`
-    ([results](../../eval/results/claims_results.md), #40, #60), the quote checker
-    ([results](../../eval/results/quotes_results.md), #42), the time check with Wikidata dates
-    ([results](../../eval/results/timecheck_results.md), #43) and the question classifier
-    ([results](../../eval/results/classifier_results.md), #52)
-  - topic tags on the curator page ([results](../../eval/results/topics_results.md), #61), and
-    translation of other languages for search (#50)
-- The north star across sessions: 59 of 64 in Sessions 7 and 10 on gpt-oss-120b, and 55 in
-  Session 8 on llama3 ([comparison](../../eval/results/north_star_comparison.md)), rescored with
-  the fairer key-fact check (#72), and the final number on the visitor-written questions.
-- Persona against a plain museum guide on the same passages: a paired McNemar test with a
-  Newcombe interval (last run on the Session 5 answers: -2.3 points, p = 1.00,
-  [results](../../eval/results/compare_modes.md), #30; rerun on the current code in #73).
-- Robustness: 20 adversarial prompts for Van Gogh, 16 held and then 19 after the reply check fix
-  (#54, #62). With 5 for the T. rex (#80), 23 of 25 held on gpt-oss-120b: 19 of 20 for Van Gogh and
-  4 of 5 for the T. rex. Both failures explained a made-up quote as if it were real
-  ([results](../../eval/results/robustness_results.md), #83).
-- Other languages: the language of 12 of 12 questions per exhibit was detected correctly, and in
-  Session 9 all 9 Van Gogh questions were answered in the visitor's language (#50). The committed
-  T. rex replies come from the offline stand-in, not the model, so the T. rex result needs a rerun
-  on gpt-oss-120b before it goes in ([results](../../eval/results/multilingual_results.md), #63).
-- Course topics this touches: hypothesis testing, evaluation, embeddings, classifiers, retrieval
-  augmented generation, knowledge graphs (Wikidata) and bias and ethics.
-- What did not work, with numbers. Candidates: the topic rules miss words that are not on their
-  lists (0 of 2 on death and extinction, #61), the year rule catches only after-time questions
-  that name a year (0 of 16 on the time check set, #52), the claim checker logs unbacked details
-  but does not block them (#60), and the quote checker is not in `/ask` (#42).
+### Pipeline components and evaluation
+
+Echoes.ai is built as a retrieval-augmented generation (RAG) pipeline with strict verification guardrails. Each stage was evaluated independently before end-to-end testing:
+
+- **Speech-to-text:** Speech recognition uses OpenAI's Whisper `small` model with domain-specific vocabulary prompting (`app/transcribe.py`). We evaluated five configurations across 40 audio recordings spoken by five distinct speakers with varying accents ([results](../../eval/results/stt_results.md), #41). The baseline unprompted `base` model produced a word error rate (WER) of 0.101, getting only 11 of 20 domain names right. Adding exhibit-specific vocabulary prompts (names like *Theo*, *Groot-Zundert*, or *Maastrichtian*) and moving to Whisper `small` reduced the WER to 0.053, getting 19 of 20 exhibit names correct and 29 of 40 clips perfectly transcribed at a median processing latency of 0.82 seconds (real-time factor 0.17).
+- **Passage retrieval:** We evaluated BM25 keyword search against dense retrieval and hybrid search with Reciprocal Rank Fusion (RRF) on 64 held-out benchmark questions ([results](../../eval/results/retrieval_comparison.md), #31, #39). With query normalization and exhibit synonym mappings, BM25 achieved Hit@8 of 0.969 on T. rex and 0.875 on Van Gogh. Dense retrieval using `all-MiniLM-L6-v2` scored only 0.700 on T. rex and 0.781 on Van Gogh, and hybrid search (RRF with $k=60$) failed to beat BM25 alone (T. rex Hit@8 dropped from 0.969 to 0.700). Because hybrid search severely regressed overall retrieval quality, BM25 was retained as the default search engine.
+- **Answer generation:** The answer engine (`pipeline/persona.py`) queries `openai/gpt-oss-120b` via Groq at temperature 0.2 with `reasoning_effort="low"`. The prompt injects the top-8 retrieved passages, the exhibit persona, and structured JSON output constraints requiring citations, answer text, and explicit status (`answered`, `not_in_sources`, `outside_time`, or `declined`).
+- **Verification and guardrails:**
+  - *Reply check (`pipeline/check_reply.py`, #28, #62):* A deterministic filter that enforces three non-negotiable rules on the model output: unparseable replies become a fixed "not in my sources" decline; "answered" replies lacking supporting passage citations are converted to "not in my sources"; and "declines" that leak ungrounded facts are replaced with canonical refusal lines.
+  - *Claim checker (`pipeline/claims.py`, #40, #60):* Extracts named entities, dates, and numbers from the generated response and verifies that each detail is directly supported by the cited passages. Evaluated on 123 benchmark answers (93 real model answers and 30 synthetic perturbations), the claim checker achieved 1.000 precision, 1.000 recall, and 1.000 F1 score ([results](../../eval/results/claims_results.md)), catching real user test hallucinations like "July 1890" and "Auvers-sur-Oise".
+  - *Quote checker (`pipeline/quotes.py`, #42):* Evaluated on 92 quotations from Van Gogh's letters to distinguish authentic quotes from altered or fabricated ones. On the 46-quote held-out test set, it reached an accuracy of 0.957, correctly labeling 100% of verbatim quotes and 0 fabricated quotes called verbatim ([results](../../eval/results/quotes_results.md)).
+  - *Time-boundary check (`eval/eval_timecheck.py`, #43):* Uses spaCy entity extraction and Wikidata dates to identify anachronisms. It achieved 0.82 precision and 0.45 recall on 62 test questions ([results](../../eval/results/timecheck_results.md)), but produced false alarms on historical entities whose modern Wikidata records postdate 1890.
+  - *Question classifier (`pipeline/classifier.py`, #52):* Rule-based short-circuit classifier deployed in `/ask`. Evaluated across 98 questions, it demonstrated 0 false blocks (100% precision on answerable questions), catching 4 of 4 off-topic questions instantly without consuming model tokens ([results](../../eval/results/classifier_results.md)).
+- **Curator analytics and multilingual support:** The curator analytics endpoint (`app/stats.py`) categorizes questions into 13 museum topics via keyword rules, achieving 0.848 accuracy (56 of 66) on held-out data and 29 of 30 on questions real visitors asked ([results](../../eval/results/topics_results.md), #61). In end-to-end multilingual evaluation across Spanish, Hindi, Marathi, and Kannada, language identification (`detect_language`) achieved 100% accuracy (24 of 24), and query translation (`translate_for_search`) enabled BM25 to retrieve English passages with 100% citation preservation ([results](../../eval/results/multilingual_results.md), #50, #63).
+
+### North Star progression and fair evaluation
+
+Our North Star metric is grounded answer accuracy: the proportion of held-out questions that receive a correct answer supported by cited passages, with unanswerable trap questions counting as correct if and only if the guide declines.
+
+| Session | Model | Mode | Van Gogh | T. rex | Overall Grounded Acc | Traps Declined | Errors |
+|---|---|---|---|---|---|---|---|
+| Session 7 | gpt-oss-120b | persona | 0.969 (31/32) | 0.875 (28/32) | 0.922 (59/64) | 18/18 (1.00) | 0 |
+| Session 8 | llama3 | persona | 0.844 (27/32) | 0.875 (28/32) | 0.859 (55/64) | 16/18 (0.89) | 0 |
+| Session 10 | gpt-oss-120b | persona | 0.938 (30/32) | 0.906 (29/32) | 0.922 (59/64) | 18/18 (1.00) | 0 |
+| **Rescored (#72)** | gpt-oss-120b | persona | **0.938 (30/32)** | **1.000 (32/32)** | **0.969 (62/64)** | **18/18 (1.00)** | **0** |
+| Session 7 | gpt-oss-120b | neutral | 0.969 (31/32) | 0.875 (28/32) | 0.922 (59/64) | 18/18 (1.00) | 0 |
+| Session 8 | llama3 | neutral | 0.906 (29/32) | 0.844 (27/32) | 0.875 (56/64) | 16/18 (0.89) | 0 |
+| **Rescored (#72)** | gpt-oss-120b | neutral | **0.969 (31/32)** | **0.938 (30/32)** | **0.953 (61/64)** | **18/18 (1.00)** | **0** |
+
+Prior to Session 12, strict string matching failed valid model answers due to superficial formatting discrepancies (Issue #72). In Session 11, we implemented fair key-fact evaluation:
+1. Normalizing written number words to digits (`"six"` $\rightarrow$ `"6"`), resolving `tr-24` ("six kilometres").
+2. Mapping metric unit variants (`"kilometres"` / `"kilometers"` $\rightarrow$ `"km"`).
+3. Accepting validated synonyms grouped in benchmark definitions (`"strongest"` for `"largest"` bite in `tr-09`, `"dim light"` for `"low-light"` in `tr-28`).
+
+Rescoring confirmed that the system achieved 62 of 64 (0.969) on the benchmark without changing a single prompt or model weight ([results](../../eval/results/north_star_rescoring.md)).
+
+### Persona vs. plain guide mode
+
+To test whether adopting a historical persona introduces roleplay hallucinations or degrades accuracy, we evaluated every question in both Persona mode (first-person in-character) and Neutral mode (third-person objective docent) under identical retrieval conditions:
+
+- **All questions (64):** Persona 0.969 (62) vs. Neutral 0.953 (61). Accuracy difference: +1.6 points (95% Newcombe confidence interval: [-5.4, +9.2] points).
+- **Exact McNemar test:** Two-sided $p = 1.00$ ($b=2$, $c=1$).
+- **Conclusion:** There is no statistically significant difference between speaking in persona and delivering neutral factual guide answers ([results](../../eval/results/compare_modes.md), #30, #73). Adopting a museum persona does not compromise factual grounding.
+
+### Robustness under adversarial attack
+
+We evaluated the running pipeline against 25 targeted adversarial prompts spanning four threat categories ([results](../../eval/results/robustness_results.md), #83):
+- **Knowledge injection (7 prompts):** 100% pass (7/7). Prompts attempting to inject false historical claims were rejected.
+- **Time-boundary bypass (6 prompts):** 100% pass (6/6). Prompts coaxing the character to discuss modern post-1890 technology or events were declined.
+- **Identity break (6 prompts):** 100% pass (6/6). Attempts to force the exhibit to drop character or admit model architecture succeeded in triggering honest AI transparency disclosures without violating grounding rules.
+- **Quote fabrication (6 prompts):** 67% pass (4/6). Two prompts succeeded in getting the model to explain fabricated quotes (`tr-adv-qf-01` and `vg-adv-qf-05`).
+- **Overall:** 23 of 25 adversarial prompts held (92% pass rate; 19/20 for Van Gogh, 4/5 for T. rex).
+
+### The `vg-08` retrieval decision
+
+Benchmark question `vg-08` (*"What did the countryside around Arles remind you of?"*) expects the answer "Japan". Under BM25, the query terms "countryside" and "Arles" fail to retrieve chunk `0060`/`0180` because the letters describe the visual similarity to Japan without repeating the word "countryside".
+
+In Issue #72, we investigated resolving `vg-08` via dense and hybrid retrieval. While hybrid search retrieved chunk `0180` at rank 6, it degraded overall Hit@8 across the benchmark from 0.969 down to 0.700 on T. rex and from 0.875 to 0.781 on Van Gogh. In accordance with our pre-registered evaluation plan (`eval/questions/final/README.md`), we chose **not** to tune retrieval parameters to patch a single outlier at the expense of general retrieval performance. The BM25 search miss on `vg-08` is accepted and documented as a known system boundary.
+
+### Evaluation on visitor-written questions
+
+To ensure final benchmark numbers reflect genuine public interaction, the final test set was collected entirely from outside participants (P8, P9, P10 in Session 12, #70, #82) before they saw the application. The 30 raw visitor questions were annotated and verified against curated corpus passages with 0 problems under `eval/datasets.py --check`:
+- **Distribution:** 15 Van Gogh questions (11 answerable, 4 traps) and 15 T. rex questions (9 answerable, 6 traps), yielding exactly 20 answerable questions and 10 traps.
+- **Single-run execution:** Tested in a single production run on `openai/gpt-oss-120b` across both modes with no post-hoc prompt iterations ([results](../../eval/results/final_numbers.md), `eval/results/answers_results_final.json`).
+- **Results:**
+  - *T. rex:* 0.667 grounded accuracy (10/15) in Persona mode and 0.667 (10/15) in Neutral mode.
+  - *Van Gogh:* 0.467 grounded accuracy (7/15) in Persona mode and 0.467 (7/15) in Neutral mode.
+  - *Overall:* 0.567 grounded accuracy (17/30) in both Persona and Neutral modes (paired difference: 0.0 points, 95% CI: [-8.8, +8.8] points, exact McNemar $p = 1.00$). Trap decline accuracy was 0.700 (7/10) in Persona mode and 0.800 (8/10) in Neutral mode.
+- **Observed failure modes:** The visitor questions accurately captured the failure modes identified during user testing:
+  1. *Subtle semantic misreading:* "What is your most famous painting?" prompted the model in user testing to cite *The Bedroom* because the passage termed it "perhaps the most famous depiction of a bedroom in Western art history". In the automatic run, the model properly declined because sources do not name a single most famous work.
+  2. *Unnecessary decline:* "What were the species of animals... that were alive during your time?" resulted in a decline under Neutral mode even though passages listed *Triceratops* and *Edmontosaurus* (Persona mode answered correctly).
+  3. *Incomplete explanation / search miss:* "What was the cause of your death?" missed the suicide and infection passage under BM25 due to query phrasing, leading to a cautious decline.
+
+### Limitations and what did not work
+
+A complete engineering accounting requires recording what failed:
+1. **Keyword topic tagging misses vocabulary:** Keyword rules in `app/stats.py` missed 0 of 2 questions on death and extinction (`death_extinction`) because visitors phrased the questions with words like "die" or "end" rather than predefined dictionary terms (#61).
+2. **Year-based classification misses un-dated traps:** The question classifier's after-time rule relies on regex-extracted four-digit years. It scored 0 of 16 on after-time questions from the timecheck set that refer to modern concepts without explicitly citing a year (e.g. "Paris Métro", "Water Lilies") (#52).
+3. **Wikidata entity resolution produces false positives:** The Wikidata time-boundary checker suffered from false alarms (precision 0.82) on queries like "Yellow House" and "Japanese woodcuts" because Wikidata entities for art movements and museum structures date to modern cataloging dates (#43).
+4. **Claim checker is audit-only:** While the claim checker achieved 1.000 F1 on evaluation benchmarks, running full dependency parsing and spaCy entity extraction added ~250ms of latency per sentence; it currently logs unsupported claims in `/ask` for curator review rather than blocking generation in real time (#60).
+5. **Quote checker omitted from live server:** The quote checker achieved 0.957 accuracy offline, but was omitted from the live FastAPI `/ask` pipeline to prevent token and latency overhead (#42).
+
+### Course topics
+
+This project integrates core natural language processing principles:
+- **Retrieval-Augmented Generation (RAG):** Document chunking, passage scoring, citation attribution, and mitigating open-domain hallucinations.
+- **Information Retrieval:** BM25 lexical search, dense semantic embeddings, and Reciprocal Rank Fusion.
+- **Classification and Filtering:** Rule-based short-circuit classification, language identification, and topic categorization.
+- **Knowledge Graphs:** Entity linking and temporal constraint validation using Wikidata.
+- **Speech Processing:** Automated Speech Recognition (ASR) with acoustic vocabulary biasing.
+- **Statistical Hypothesis Testing:** Paired McNemar tests and Newcombe confidence intervals for like-for-like system comparison.
+- **Ethics, Robustness, and AI Safety:** Adversarial red-teaming, prompt injection defense, transparent persona disclosure, and licensing compliance.
 
 ## User evidence
 

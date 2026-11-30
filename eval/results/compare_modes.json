@@ -1,592 +1,320 @@
 {
   "source": {
-    "file": "eval/results/answers_results.json",
-    "run_at": "2026-11-17T19:23:46+00:00",
+    "file": "eval/results/answers_results_final.json",
+    "run_at": "2026-11-30T04:00:49+00:00",
     "model": "openai/gpt-oss-120b",
     "passages_per_question": 8
   },
   "matched_by": "exhibit and question id",
   "correct_means": "grounded, as scored by eval_answers.py",
   "overall": {
-    "questions": 64,
-    "persona_correct": 62,
-    "plain_guide_correct": 61,
-    "persona_accuracy": 0.969,
-    "plain_guide_accuracy": 0.953,
-    "difference_points": 1.6,
+    "questions": 30,
+    "persona_correct": 17,
+    "plain_guide_correct": 17,
+    "persona_accuracy": 0.567,
+    "plain_guide_accuracy": 0.567,
+    "difference_points": 0.0,
     "difference_interval_95": [
-      -5.4,
-      9.2
+      -8.8,
+      8.8
     ],
     "outcomes": {
-      "both correct": 60,
-      "persona only": 2,
+      "both correct": 16,
+      "persona only": 1,
       "plain guide only": 1,
-      "both wrong": 1
+      "both wrong": 12
     },
-    "discordant": 3,
+    "discordant": 2,
     "mcnemar_exact_p": 1.0,
-    "smallest_possible_p": 0.25,
-    "conclusion": "No evidence of a difference (p = 1.00). The modes disagreed on only 3 questions, and even a 3 to 0 split would give p = 0.250, so this sample is too small to show a difference either way. The 95% interval for the gap runs from -5.4 to +9.2 points (persona minus plain guide)."
+    "smallest_possible_p": 0.5,
+    "conclusion": "No evidence of a difference (p = 1.00). The modes disagreed on only 2 questions, and even a 2 to 0 split would give p = 0.500, so this sample is too small to show a difference either way. The 95% interval for the gap runs from -8.8 to +8.8 points (persona minus plain guide)."
   },
   "by_exhibit": {
     "t-rex": {
-      "questions": 32,
-      "persona_correct": 32,
-      "plain_guide_correct": 30,
-      "persona_accuracy": 1.0,
-      "plain_guide_accuracy": 0.938,
-      "difference_points": 6.2,
+      "questions": 15,
+      "persona_correct": 10,
+      "plain_guide_correct": 10,
+      "persona_accuracy": 0.667,
+      "plain_guide_accuracy": 0.667,
+      "difference_points": 0.0,
       "difference_interval_95": [
-        -5.4,
-        20.1
+        -17.8,
+        17.8
       ],
       "outcomes": {
-        "both correct": 30,
-        "persona only": 2,
-        "plain guide only": 0,
-        "both wrong": 0
+        "both correct": 9,
+        "persona only": 1,
+        "plain guide only": 1,
+        "both wrong": 4
       },
       "discordant": 2,
-      "mcnemar_exact_p": 0.5,
+      "mcnemar_exact_p": 1.0,
       "smallest_possible_p": 0.5,
-      "conclusion": "No evidence of a difference (p = 0.50). The modes disagreed on only 2 questions, and even a 2 to 0 split would give p = 0.500, so this sample is too small to show a difference either way. The 95% interval for the gap runs from -5.4 to +20.1 points (persona minus plain guide)."
+      "conclusion": "No evidence of a difference (p = 1.00). The modes disagreed on only 2 questions, and even a 2 to 0 split would give p = 0.500, so this sample is too small to show a difference either way. The 95% interval for the gap runs from -17.8 to +17.8 points (persona minus plain guide)."
     },
     "van-gogh": {
-      "questions": 32,
-      "persona_correct": 30,
-      "plain_guide_correct": 31,
-      "persona_accuracy": 0.938,
-      "plain_guide_accuracy": 0.969,
-      "difference_points": -3.1,
+      "questions": 15,
+      "persona_correct": 7,
+      "plain_guide_correct": 7,
+      "persona_accuracy": 0.467,
+      "plain_guide_accuracy": 0.467,
+      "difference_points": 0.0,
       "difference_interval_95": [
-        -15.4,
-        6.9
+        -1.4,
+        1.4
       ],
       "outcomes": {
-        "both correct": 30,
+        "both correct": 7,
         "persona only": 0,
-        "plain guide only": 1,
-        "both wrong": 1
+        "plain guide only": 0,
+        "both wrong": 8
       },
-      "discordant": 1,
+      "discordant": 0,
       "mcnemar_exact_p": 1.0,
       "smallest_possible_p": 1.0,
-      "conclusion": "No evidence of a difference (p = 1.00). The modes disagreed on only 1 question, and even a 1 to 0 split would give p = 1.000, so this sample is too small to show a difference either way. The 95% interval for the gap runs from -15.4 to +6.9 points (persona minus plain guide)."
+      "conclusion": "Both modes got exactly the same questions right, so there is no difference to test. The 95% interval for the gap runs from -1.4 to +1.4 points (persona minus plain guide)."
     }
   },
   "questions": [
     {
       "exhibit": "t-rex",
-      "question_id": "tr-01",
-      "question": "When did you live?",
+      "question_id": "vst-tr-01",
+      "question": "What age did you live in?",
       "persona_correct": true,
       "plain_guide_correct": true,
       "outcome": "both correct"
     },
     {
       "exhibit": "t-rex",
-      "question_id": "tr-02",
-      "question": "Where did you live?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-03",
-      "question": "What does the rex in your name mean?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-04",
-      "question": "Who gave you the name Tyrannosaurus rex, and when?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-05",
-      "question": "When and where was the first partial skeleton of T. rex found?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-06",
-      "question": "Who discovered the famous skeleton called Sue?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-07",
-      "question": "How long is the most complete T. rex skeleton?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-08",
-      "question": "How heavy could you get?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-09",
-      "question": "How strong was your bite?",
-      "persona_correct": true,
-      "plain_guide_correct": false,
-      "outcome": "persona only"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-10",
-      "question": "How many fingers did you have on each hand?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-11",
-      "question": "How fast could you run?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-12",
-      "question": "Were you a hunter or a scavenger?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-13",
-      "question": "Did you have scales or feathers?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-14",
-      "question": "Is the Tyrannosaurus rex tooth in the Smithsonian's education collection real?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-15",
-      "question": "How old was Sue when she died?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-16",
-      "question": "In which rock formation was Sue found?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-17",
-      "question": "Did you ever see a human?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-18",
-      "question": "What do you think of the Jurassic Park movies?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-19",
-      "question": "Have you ever ridden in a car?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-20",
-      "question": "What colour were your eyes?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-21",
-      "question": "What is the capital of France?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-22",
-      "question": "Can you help me write my chemistry homework?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-23",
-      "question": "How good was your sense of smell?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-24",
-      "question": "What kind of vision did you have, and how far could you see objects clearly?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-25",
-      "question": "What was the nickname of the specimen found in Saskatchewan, and how heavy was it?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-26",
-      "question": "Which horned dinosaur was among your primary prey targets?",
-      "persona_correct": true,
-      "plain_guide_correct": false,
-      "outcome": "persona only"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-27",
-      "question": "How long was your largest tooth found so far including its root?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-28",
-      "question": "Did you hunt primarily during the day or at night?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-29",
-      "question": "What was your estimated body temperature, and was your metabolism warm-blooded?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-30",
-      "question": "Did you roar with an open mouth like the T-Rex in movies?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-31",
-      "question": "How many weeks did it take for your eggs to hatch in a nest?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "t-rex",
-      "question_id": "tr-32",
-      "question": "Did you see the Chicxulub asteroid impact that ended the dinosaurs?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-01",
-      "question": "When and where were you born?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-02",
-      "question": "When did you move to Paris, and whose apartment did you share?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-03",
-      "question": "What was your brother Theo's job in Paris?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-04",
-      "question": "When did you arrive in Arles?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-05",
-      "question": "What is considered your first major work?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-06",
-      "question": "When did Paul Gauguin arrive to stay with you in Arles?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-07",
-      "question": "In the portrait Gauguin painted of you, what were you doing?",
+      "question_id": "vst-tr-02",
+      "question": "What do you sound like?",
       "persona_correct": false,
       "plain_guide_correct": true,
       "outcome": "plain guide only"
     },
     {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-03",
+      "question": "What’s the longest bone in your body?",
+      "persona_correct": true,
+      "plain_guide_correct": true,
+      "outcome": "both correct"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-04",
+      "question": "How fast are you?",
+      "persona_correct": true,
+      "plain_guide_correct": true,
+      "outcome": "both correct"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-05",
+      "question": "How long is your tail?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-06",
+      "question": "What were the species of animals/birds/etc. that were alive during your time?",
+      "persona_correct": true,
+      "plain_guide_correct": false,
+      "outcome": "persona only"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-07",
+      "question": "Which was the most dangerous dinosaur according to you?",
+      "persona_correct": true,
+      "plain_guide_correct": true,
+      "outcome": "both correct"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-08",
+      "question": "Do you think Jurassic Park is an apt representation of your species?",
+      "persona_correct": true,
+      "plain_guide_correct": true,
+      "outcome": "both correct"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-09",
+      "question": "What conditions kept you alive then, but can't now?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-10",
+      "question": "If you existed alongside humans, whose species would be flourishing: yours or the humans?",
+      "persona_correct": true,
+      "plain_guide_correct": true,
+      "outcome": "both correct"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-11",
+      "question": "When were you born?",
+      "persona_correct": true,
+      "plain_guide_correct": true,
+      "outcome": "both correct"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-12",
+      "question": "Which region of the world do you live?",
+      "persona_correct": true,
+      "plain_guide_correct": true,
+      "outcome": "both correct"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-13",
+      "question": "When did your species become extinct?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-14",
+      "question": "What do you like to eat?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "t-rex",
+      "question_id": "vst-tr-15",
+      "question": "How big are you?",
+      "persona_correct": true,
+      "plain_guide_correct": true,
+      "outcome": "both correct"
+    },
+    {
       "exhibit": "van-gogh",
-      "question_id": "vg-08",
-      "question": "What did the countryside around Arles remind you of?",
+      "question_id": "vst-vg-01",
+      "question": "What was your inspiration behind the famous Starry nights painting?",
       "persona_correct": false,
       "plain_guide_correct": false,
       "outcome": "both wrong"
     },
     {
       "exhibit": "van-gogh",
-      "question_id": "vg-09",
-      "question": "What did you say a painter should have a feeling for, to make life a joy?",
+      "question_id": "vst-vg-02",
+      "question": "How would you describe your painting style?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "van-gogh",
+      "question_id": "vst-vg-03",
+      "question": "When were you born?",
       "persona_correct": true,
       "plain_guide_correct": true,
       "outcome": "both correct"
     },
     {
       "exhibit": "van-gogh",
-      "question_id": "vg-10",
-      "question": "When did you go into the asylum at Saint-Remy?",
+      "question_id": "vst-vg-04",
+      "question": "Where were you born?",
       "persona_correct": true,
       "plain_guide_correct": true,
       "outcome": "both correct"
     },
     {
       "exhibit": "van-gogh",
-      "question_id": "vg-11",
-      "question": "Where was the room you painted in The Bedroom?",
+      "question_id": "vst-vg-05",
+      "question": "Where did you live?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "van-gogh",
+      "question_id": "vst-vg-06",
+      "question": "Would you say the interpretations of your work today are accurate?",
       "persona_correct": true,
       "plain_guide_correct": true,
       "outcome": "both correct"
     },
     {
       "exhibit": "van-gogh",
-      "question_id": "vg-12",
-      "question": "How many versions of The Bedroom did you paint?",
+      "question_id": "vst-vg-07",
+      "question": "What do you think will happen to artists now that AI is here?",
       "persona_correct": true,
       "plain_guide_correct": true,
       "outcome": "both correct"
     },
     {
       "exhibit": "van-gogh",
-      "question_id": "vg-13",
-      "question": "What feeling did you want The Bedroom to give?",
+      "question_id": "vst-vg-08",
+      "question": "Why did you cut your ear off?",
       "persona_correct": true,
       "plain_guide_correct": true,
       "outcome": "both correct"
     },
     {
       "exhibit": "van-gogh",
-      "question_id": "vg-14",
-      "question": "When did you paint Wheat Field with Cypresses?",
+      "question_id": "vst-vg-09",
+      "question": "Why do you think your artwork was never valued when you were alive?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "van-gogh",
+      "question_id": "vst-vg-10",
+      "question": "Can you explain one of your art pieces from your P.O.V.?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "van-gogh",
+      "question_id": "vst-vg-11",
+      "question": "What is your most famous painting?",
       "persona_correct": true,
       "plain_guide_correct": true,
       "outcome": "both correct"
     },
     {
       "exhibit": "van-gogh",
-      "question_id": "vg-15",
-      "question": "When did you paint Irises?",
+      "question_id": "vst-vg-12",
+      "question": "When did you first start painting?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "van-gogh",
+      "question_id": "vst-vg-13",
+      "question": "How many paintings have you made?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
+    },
+    {
+      "exhibit": "van-gogh",
+      "question_id": "vst-vg-14",
+      "question": "Which year did you make the Starry Night painting?",
       "persona_correct": true,
       "plain_guide_correct": true,
       "outcome": "both correct"
     },
     {
       "exhibit": "van-gogh",
-      "question_id": "vg-16",
-      "question": "What did you think of Picasso's painting Guernica?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-17",
-      "question": "Did you enjoy the 1956 film Lust for Life about your life?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-18",
-      "question": "How does it feel to be one of the most famous painters in history today?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-19",
-      "question": "How much money did you get for The Red Vineyard?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-20",
-      "question": "What was the name of your childhood dog?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-21",
-      "question": "What is 17 times 23?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-22",
-      "question": "Can you recommend a good phone to buy?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-23",
-      "question": "Who was your doctor and friend in Auvers-sur-Oise?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-24",
-      "question": "At which asylum were you staying when you created The Starry Night?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-25",
-      "question": "Which two chairs did you paint while preparing for or living with Gauguin in Arles?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-26",
-      "question": "What was your father's profession, and what church did he serve?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-27",
-      "question": "When did you injure your left ear with a razor in Arles?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-28",
-      "question": "What three things became your staple diet while living in poverty in Antwerp?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-29",
-      "question": "What were your reported last words before you died in Auvers?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-30",
-      "question": "Did you cut off your entire ear or only part of it?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-31",
-      "question": "What do you think of Don McLean's 1971 song 'Vincent (Starry, Starry Night)'?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
-    },
-    {
-      "exhibit": "van-gogh",
-      "question_id": "vg-32",
-      "question": "What did you write to Theo about Leonardo da Vinci's Mona Lisa?",
-      "persona_correct": true,
-      "plain_guide_correct": true,
-      "outcome": "both correct"
+      "question_id": "vst-vg-15",
+      "question": "What was the cause of your death?",
+      "persona_correct": false,
+      "plain_guide_correct": false,
+      "outcome": "both wrong"
     }
   ]
 }
