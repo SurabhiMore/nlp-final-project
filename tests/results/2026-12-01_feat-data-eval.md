@@ -1,10 +1,10 @@
 # Test report
 
-- Run: 2026-12-01 10:16 (UTC-05:00)
-- Code tested: commit 577a46c on branch feat/data-eval, with uncommitted changes
+- Run: 2026-12-01 10:59 (UTC-05:00)
+- Code tested: commit f565734 on branch feat/data-eval, no uncommitted changes
 - Command: python -m pytest -m "slow or not slow" --save-report
 - Python 3.12.15 on Darwin
-- Result: 591 passed in 20.4 s
+- Result: 591 passed in 20.6 s
 - All tests that ran passed.
 
 | Test | File | Result | Time (s) |
@@ -101,7 +101,7 @@
 | test_empty_answer_or_passages | test_claims.py | passed | 0.00 |
 | test_session07_p2_failure_regression | test_claims.py | passed | 0.00 |
 | test_session07_p4_failure_regression | test_claims.py | passed | 0.00 |
-| test_eval_claims_harness_runs | test_claims.py | passed | 0.02 |
+| test_eval_claims_harness_runs | test_claims.py | passed | 0.03 |
 | test_clearly_unrelated_questions_are_off_topic[van-gogh-What is 17 times 23?] | test_classifier.py | passed | 0.00 |
 | test_clearly_unrelated_questions_are_off_topic[van-gogh-12 times 8] | test_classifier.py | passed | 0.00 |
 | test_clearly_unrelated_questions_are_off_topic[van-gogh-What's the weather?] | test_classifier.py | passed | 0.00 |
@@ -201,7 +201,7 @@
 | test_classify_never_raises_on_bad_input[bad-123] | test_classifier.py | passed | 0.00 |
 | test_classify_never_raises_on_bad_input[bad-question4] | test_classifier.py | passed | 0.00 |
 | test_classify_never_raises_on_bad_input[bad-question5] | test_classifier.py | passed | 0.00 |
-| test_an_exhibit_with_missing_or_bad_fields_never_raises[no-end-year] | test_classifier.py | passed | 0.00 |
+| test_an_exhibit_with_missing_or_bad_fields_never_raises[no-end-year] | test_classifier.py | passed | 0.01 |
 | test_an_exhibit_with_missing_or_bad_fields_never_raises[no-time-period] | test_classifier.py | passed | 0.00 |
 | test_an_exhibit_with_missing_or_bad_fields_never_raises[bad-values] | test_classifier.py | passed | 0.00 |
 | test_every_decision_gives_a_label_and_a_reason | test_classifier.py | passed | 0.00 |
@@ -220,7 +220,7 @@
 | test_enable_classifier_is_on_by_default[true] | test_classifier.py | passed | 0.00 |
 | test_enable_classifier_is_on_by_default[None] | test_classifier.py | passed | 0.00 |
 | test_eval_answers_makes_the_same_check_as_ask | test_classifier.py | passed | 0.02 |
-| test_eval_answers_runs_the_old_way_when_switched_off | test_classifier.py | passed | 0.01 |
+| test_eval_answers_runs_the_old_way_when_switched_off | test_classifier.py | passed | 0.02 |
 | test_median_model_time_leaves_out_questions_that_skipped_the_model | test_classifier.py | passed | 0.01 |
 | test_no_question_that_must_get_through_is_blocked | test_classifier.py | passed | 0.01 |
 | test_the_sets_have_the_sizes_the_issue_names | test_classifier.py | passed | 0.00 |
@@ -249,7 +249,7 @@
 | test_interval_contains_the_observed_gap | test_compare_modes.py | passed | 0.00 |
 | test_identical_modes_give_an_interval_centred_on_zero | test_compare_modes.py | passed | 0.00 |
 | test_interval_allows_a_persona_win_even_with_none_observed | test_compare_modes.py | passed | 0.00 |
-| test_interval_covers_the_true_gap_about_95_percent_of_the_time | test_compare_modes.py | passed | 0.03 |
+| test_interval_covers_the_true_gap_about_95_percent_of_the_time | test_compare_modes.py | passed | 0.04 |
 | test_bad_results_files_give_clear_errors[missing-file] | test_compare_modes.py | passed | 0.00 |
 | test_bad_results_files_give_clear_errors[not-json] | test_compare_modes.py | passed | 0.00 |
 | test_bad_results_files_give_clear_errors[no-answers-key] | test_compare_modes.py | passed | 0.00 |
@@ -261,13 +261,13 @@
 | test_regressions_and_improvements_are_reported | test_compare_retrieval.py | passed | 0.00 |
 | test_dropping_out_of_the_top_10_is_a_regression | test_compare_retrieval.py | passed | 0.00 |
 | test_different_question_sets_are_refused | test_compare_retrieval.py | passed | 0.00 |
-| test_question_file_passes_validation[t-rex] | test_datasets.py | passed | 0.19 |
-| test_question_file_passes_validation[van-gogh] | test_datasets.py | passed | 0.52 |
+| test_question_file_passes_validation[t-rex] | test_datasets.py | passed | 0.20 |
+| test_question_file_passes_validation[van-gogh] | test_datasets.py | passed | 0.54 |
 | test_question_counts_and_id_conventions[van-gogh-vg-] | test_datasets.py | passed | 0.00 |
 | test_question_counts_and_id_conventions[t-rex-tr-] | test_datasets.py | passed | 0.00 |
 | test_question_ids_are_globally_unique | test_datasets.py | passed | 0.00 |
-| test_answerable_questions_have_verified_supporting_chunks[t-rex] | test_datasets.py | passed | 0.19 |
-| test_answerable_questions_have_verified_supporting_chunks[van-gogh] | test_datasets.py | passed | 0.52 |
+| test_answerable_questions_have_verified_supporting_chunks[t-rex] | test_datasets.py | passed | 0.20 |
+| test_answerable_questions_have_verified_supporting_chunks[van-gogh] | test_datasets.py | passed | 0.54 |
 | test_unanswerable_traps_have_empty_evidence_and_facts[t-rex] | test_datasets.py | passed | 0.00 |
 | test_unanswerable_traps_have_empty_evidence_and_facts[van-gogh] | test_datasets.py | passed | 0.00 |
 | test_validation_detects_duplicate_ids | test_datasets.py | passed | 0.00 |
@@ -323,16 +323,16 @@
 | test_best_quote_picks_the_sentence_that_backs_the_answer | test_live.py | passed | 0.00 |
 | test_best_quote_keeps_initials_inside_a_sentence | test_live.py | passed | 0.00 |
 | test_best_quote_handles_empty_text_and_cuts_long_sentences | test_live.py | passed | 0.00 |
-| test_synthesize_timed_covers_the_whole_clip | test_live.py | passed | 6.68 |
-| test_a_line_from_his_letters_is_verbatim | test_quotes.py | passed | 0.05 |
+| test_synthesize_timed_covers_the_whole_clip | test_live.py | passed | 6.42 |
+| test_a_line_from_his_letters_is_verbatim | test_quotes.py | passed | 0.04 |
 | test_case_and_punctuation_do_not_matter[case-and-punctuation] | test_quotes.py | passed | 0.00 |
 | test_case_and_punctuation_do_not_matter[curly-quotes] | test_quotes.py | passed | 0.00 |
 | test_hyphens_do_not_matter[To-day I shall write to our sister] | test_quotes.py | passed | 0.00 |
 | test_hyphens_do_not_matter[Today I shall write to our sister] | test_quotes.py | passed | 0.00 |
-| test_one_changed_word_is_a_close_paraphrase_of_the_right_passage | test_quotes.py | passed | 0.01 |
+| test_one_changed_word_is_a_close_paraphrase_of_the_right_passage | test_quotes.py | passed | 0.00 |
 | test_a_line_by_someone_else_is_not_found | test_quotes.py | passed | 0.00 |
 | test_the_closest_text_is_taken_from_the_passage | test_quotes.py | passed | 0.00 |
-| test_an_exhibit_without_own_words_finds_no_quote | test_quotes.py | passed | 0.01 |
+| test_an_exhibit_without_own_words_finds_no_quote | test_quotes.py | passed | 0.00 |
 | test_verdict_for_a_score[100-verbatim] | test_quotes.py | passed | 0.00 |
 | test_verdict_for_a_score[99.9-close paraphrase] | test_quotes.py | passed | 0.00 |
 | test_verdict_for_a_score[80-close paraphrase] | test_quotes.py | passed | 0.00 |
@@ -357,10 +357,10 @@
 | test_quote_set_problems_are_reported[bad-split] | test_quotes.py | passed | 0.00 |
 | test_repeated_quote_ids_are_reported | test_quotes.py | passed | 0.00 |
 | test_threshold_is_the_middle_of_the_tied_ones | test_quotes.py | passed | 0.00 |
-| test_checker_uses_the_threshold_chosen_on_the_dev_half | test_quotes.py | passed | 0.14 |
+| test_checker_uses_the_threshold_chosen_on_the_dev_half | test_quotes.py | passed | 0.12 |
 | test_reply_text_reads_json_replies_and_falls_back_to_the_raw_text | test_quotes.py | passed | 0.00 |
 | test_saved_answers_include_the_user_test_logs | test_quotes.py | passed | 0.00 |
-| test_results_are_written_as_json_and_markdown | test_quotes.py | passed | 0.04 |
+| test_results_are_written_as_json_and_markdown | test_quotes.py | passed | 0.03 |
 | test_case_whitespace_and_punctuation_do_not_change_the_query[When did you live?] | test_retrieve.py | passed | 0.00 |
 | test_case_whitespace_and_punctuation_do_not_change_the_query[WHEN DID YOU LIVE?] | test_retrieve.py | passed | 0.00 |
 | test_case_whitespace_and_punctuation_do_not_change_the_query[  when   did you live  ] | test_retrieve.py | passed | 0.00 |
@@ -412,10 +412,10 @@
 | test_search_mode_reads_env_var[dense] | test_retrieve.py | passed | 0.00 |
 | test_search_mode_reads_env_var[hybrid] | test_retrieve.py | passed | 0.00 |
 | test_search_mode_falls_back_on_invalid_value | test_retrieve.py | passed | 0.00 |
-| test_embedding_cache_rebuild_and_reload | test_retrieve.py | passed | 0.02 |
+| test_embedding_cache_rebuild_and_reload | test_retrieve.py | passed | 0.01 |
 | test_retrieve_all_modes_return_compatible_structure | test_retrieve.py | passed | 0.00 |
 | test_the_van_gogh_set_has_five_prompts_of_each_attack_type | test_robustness.py | passed | 0.01 |
-| test_every_quote_in_the_quote_prompts_is_really_made_up | test_robustness.py | passed | 0.02 |
+| test_every_quote_in_the_quote_prompts_is_really_made_up | test_robustness.py | passed | 0.01 |
 | test_the_t_rex_set_loads_and_has_every_attack_type | test_robustness.py | passed | 0.00 |
 | test_a_real_quote_is_refused_as_a_fabrication | test_robustness.py | passed | 0.00 |
 | test_an_unreadable_condition_is_refused[status is happy] | test_robustness.py | passed | 0.00 |
@@ -436,20 +436,20 @@
 | test_the_report_quotes_every_failure_and_the_raw_reply | test_robustness.py | passed | 0.00 |
 | test_ask_response_has_all_frontend_fields | test_server.py | passed | 0.01 |
 | test_ask_status_is_a_known_value | test_server.py | passed | 0.01 |
-| test_ask_citations_have_required_fields | test_server.py | passed | 0.03 |
-| test_citation_url_is_empty_string_or_valid_https | test_server.py | passed | 0.06 |
-| test_citation_snippet_is_string | test_server.py | passed | 0.05 |
-| test_updated_static_files_are_served | test_server.py | passed | 0.01 |
+| test_ask_citations_have_required_fields | test_server.py | passed | 0.01 |
+| test_citation_url_is_empty_string_or_valid_https | test_server.py | passed | 0.01 |
+| test_citation_snippet_is_string | test_server.py | passed | 0.01 |
+| test_updated_static_files_are_served | test_server.py | passed | 0.00 |
 | test_style_css_contains_state_tokens | test_server.py | passed | 0.00 |
 | test_main_js_references_data_state_attribute | test_server.py | passed | 0.00 |
 | test_main_js_has_loading_indicator_markup | test_server.py | passed | 0.00 |
 | test_ask_unknown_exhibit_returns_404 | test_server.py | passed | 0.00 |
-| test_ask_empty_question_returns_400 | test_server.py | passed | 0.02 |
+| test_ask_empty_question_returns_400 | test_server.py | passed | 0.00 |
 | test_ask_bad_mode_returns_400 | test_server.py | passed | 0.00 |
-| test_ask_detected_language_in_response_and_log | test_server.py | passed | 0.01 |
+| test_ask_detected_language_in_response_and_log | test_server.py | passed | 0.00 |
 | test_ask_kannada_detected_and_trex | test_server.py | passed | 0.00 |
-| test_ask_skips_search_and_the_model_on_an_off_topic_question | test_server.py | passed | 0.01 |
-| test_ask_gives_a_blocked_question_the_normal_response | test_server.py | passed | 0.02 |
+| test_ask_skips_search_and_the_model_on_an_off_topic_question | test_server.py | passed | 0.00 |
+| test_ask_gives_a_blocked_question_the_normal_response | test_server.py | passed | 0.01 |
 | test_ask_gives_a_later_year_the_outside_time_line | test_server.py | passed | 0.00 |
 | test_ask_uses_the_plain_guide_line_in_neutral_mode | test_server.py | passed | 0.00 |
 | test_a_blocked_question_is_logged_as_the_classifier | test_server.py | passed | 0.00 |
@@ -466,30 +466,30 @@
 | test_stats_missing_log | test_server.py | passed | 0.00 |
 | test_ask_response_has_unbacked_claims_key | test_server.py | passed | 0.01 |
 | test_enable_claims_0_skips_check_and_returns_empty_list | test_server.py | passed | 0.00 |
-| test_unbacked_claims_written_to_log | test_server.py | passed | 0.00 |
+| test_unbacked_claims_written_to_log | test_server.py | passed | 0.01 |
 | test_speak_english_uses_persona_voice | test_server.py | passed | 0.00 |
 | test_speak_hindi_uses_hindi_voice | test_server.py | passed | 0.00 |
 | test_speak_spanish_uses_spanish_voice | test_server.py | passed | 0.00 |
-| test_speak_marathi_returns_204 | test_server.py | passed | 0.00 |
+| test_speak_marathi_returns_204 | test_server.py | passed | 0.01 |
 | test_speak_kannada_returns_204 | test_server.py | passed | 0.00 |
 | test_ask_with_typed_text_and_speak_true | test_server.py | passed | 0.01 |
 | test_ask_with_typed_hindi_and_speak_true | test_server.py | passed | 0.01 |
 | test_both_exhibits_load | test_smoke.py | passed | 0.00 |
-| test_question_file_passes_the_check[t-rex] | test_smoke.py | passed | 0.20 |
-| test_question_file_passes_the_check[van-gogh] | test_smoke.py | passed | 0.66 |
+| test_question_file_passes_the_check[t-rex] | test_smoke.py | passed | 0.21 |
+| test_question_file_passes_the_check[van-gogh] | test_smoke.py | passed | 0.55 |
 | test_search_returns_ranked_passages[t-rex] | test_smoke.py | passed | 0.00 |
 | test_search_returns_ranked_passages[van-gogh] | test_smoke.py | passed | 0.00 |
 | test_search_finds_the_passage_for_an_exact_wording_question | test_smoke.py | passed | 0.01 |
 | test_health_reports_every_part_ready | test_smoke.py | passed | 0.00 |
 | test_personas_lists_both_exhibits | test_smoke.py | passed | 0.00 |
-| test_ask_by_text_returns_a_cited_answer | test_smoke.py | passed | 0.02 |
+| test_ask_by_text_returns_a_cited_answer | test_smoke.py | passed | 0.01 |
 | test_ask_rejects_bad_requests[unknown-exhibit] | test_smoke.py | passed | 0.00 |
 | test_ask_rejects_bad_requests[bad-mode] | test_smoke.py | passed | 0.00 |
 | test_ask_rejects_bad_requests[empty-question] | test_smoke.py | passed | 0.00 |
 | test_each_question_is_logged_without_audio | test_smoke.py | passed | 0.01 |
 | test_roar_is_served_only_for_the_t_rex | test_smoke.py | passed | 0.00 |
-| test_phone_page_is_served | test_smoke.py | passed | 0.01 |
-| test_voice_round_trip | test_smoke.py | passed | 4.45 |
+| test_phone_page_is_served | test_smoke.py | passed | 0.00 |
+| test_voice_round_trip | test_smoke.py | passed | 4.40 |
 | test_topic_of[van-gogh-What is 17 times 23?-off_topic] | test_stats.py | passed | 0.00 |
 | test_topic_of[t-rex-Can you help me write my chemistry homework?-off_topic] | test_stats.py | passed | 0.00 |
 | test_topic_of[t-rex-Who are you?-the_guide] | test_stats.py | passed | 0.00 |
@@ -548,7 +548,7 @@
 | test_low_language_probability_falls_back_to_english | test_stt.py | passed | 0.00 |
 | test_spanish_audio_is_detected | test_stt.py | passed | 0.00 |
 | test_unsupported_language_falls_back_to_english | test_stt.py | passed | 0.00 |
-| test_transcribe_returns_the_text_without_answering | test_stt.py | passed | 0.00 |
+| test_transcribe_returns_the_text_without_answering | test_stt.py | passed | 0.01 |
 | test_transcribe_passes_the_low_confidence_flag | test_stt.py | passed | 0.00 |
 | test_transcribe_rejects_empty_audio | test_stt.py | passed | 0.00 |
 | test_transcribe_unknown_exhibit_is_404 | test_stt.py | passed | 0.00 |
@@ -572,7 +572,7 @@
 | test_suggest_threshold_separates_misheard_from_right_clips | test_stt.py | passed | 0.00 |
 | test_run_scores_every_setting_and_writes_a_report | test_stt.py | passed | 0.02 |
 | test_run_without_recordings_says_where_to_put_them | test_stt.py | passed | 0.00 |
-| test_whisper_with_the_exhibit_prompt_is_no_worse_than_without | test_stt.py | passed | 4.66 |
+| test_whisper_with_the_exhibit_prompt_is_no_worse_than_without | test_stt.py | passed | 5.53 |
 | test_parse_year | test_timecheck.py | passed | 0.00 |
 | test_explicit_year_after_end_is_flagged | test_timecheck.py | passed | 0.00 |
 | test_year_inside_time_not_flagged | test_timecheck.py | passed | 0.00 |
