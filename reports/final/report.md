@@ -214,11 +214,11 @@ To ensure final benchmark numbers reflect genuine public interaction, the final 
 ### Limitations and what did not work
 
 A complete engineering accounting requires recording what failed:
-1. **Keyword topic tagging misses vocabulary:** Keyword rules in `app/stats.py` missed 0 of 2 questions on death and extinction (`death_extinction`) because visitors phrased the questions with words like "die" or "end" rather than predefined dictionary terms (#61).
+1. **Keyword topic tagging misses vocabulary:** Keyword rules in `app/stats.py` got 0 of 2 right on death and extinction (`death_extinction`) because visitors phrased the questions with words like "die" or "end" rather than predefined dictionary terms (#61).
 2. **Year-based classification misses un-dated traps:** The question classifier's after-time rule relies on regex-extracted four-digit years. It scored 0 of 16 on after-time questions from the timecheck set that refer to modern concepts without explicitly citing a year (e.g. "Paris Métro", "Water Lilies") (#52).
 3. **Wikidata entity resolution produces false positives:** The Wikidata time-boundary checker suffered from false alarms (precision 0.82) on queries like "Yellow House" and "Japanese woodcuts" because Wikidata entities for art movements and museum structures date to modern cataloging dates (#43).
-4. **Claim checker is audit-only:** While the claim checker achieved 1.000 F1 on evaluation benchmarks, running full dependency parsing and spaCy entity extraction added ~250ms of latency per sentence; it currently logs unsupported claims in `/ask` for curator review rather than blocking generation in real time (#60).
-5. **Quote checker omitted from live server:** The quote checker achieved 0.957 accuracy offline, but was omitted from the live FastAPI `/ask` pipeline to prevent token and latency overhead (#42).
+4. **Claim checker is audit-only:** While the claim checker achieved 1.000 F1 on evaluation benchmarks, it runs as an audit check in `/ask` that logs and returns `unbacked_claims` rather than blocking or rewriting answers in real time (#60).
+5. **Quote checker omitted from live server:** The quote checker achieved 0.957 accuracy offline on Van Gogh's letters, but was not wired into the live `/ask` pipeline (#42).
 
 ### Course topics
 
