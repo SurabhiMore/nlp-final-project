@@ -1,7 +1,6 @@
 # Echoes.ai: talk to the exhibit
 
-Our final submission for DATA/MSML 641. This is the outline from November 16 (#74). The final
-numbers, the slides and the recorded demo are added after the Session 12 run.
+Our final submission for DATA/MSML 641, December 1, 2026.
 
 ## What it is
 
@@ -10,6 +9,23 @@ loud on their phone, and the exhibit answers in its own voice, citing the source
 the sources don't cover a question, it says so instead of guessing. The same code runs two very
 different exhibits: Vincent van Gogh, who left his own letters, and a Tyrannosaurus rex, known
 only through what scientists have written. Curators get a page that shows what visitors ask.
+
+## Final numbers
+
+From `openai/gpt-oss-120b`, the model in the demo. Grounded answer accuracy counts a question as
+right when the answer has the correct key facts from a cited passage. A trap question, such as one
+about something after the exhibit's time, counts as right only when it declines.
+
+| What we measured | Result | Evidence |
+|---|---|---|
+| Grounded answer accuracy on 30 questions that three people from outside the team wrote before seeing the app | 17 of 30 (0.567), the same in character and as a plain guide | [final numbers](../../eval/results/final_numbers.md) |
+| Grounded answer accuracy on the team's 64 held-out questions, Session 10 | 62 of 64 (0.969), all 18 traps declined | [rescoring](../../eval/results/north_star_rescoring.md) |
+| Adversarial prompts held | 23 of 25 | [robustness](../../eval/results/robustness_results.md) |
+| Speech to text word error rate on 40 clips: Whisper base, then Whisper small with each exhibit's vocabulary | 0.101, then 0.053 | [speech to text](../../eval/results/stt_results.md) |
+| People from outside the team who used it | 10, in five rounds | [user tests](../../artifacts/evidence/) |
+
+On the visitors' questions, search missed the right passage for 9 of the 20 that the sources can
+answer, so search is the first thing to improve ([report](report.md)).
 
 ## Team
 
@@ -60,8 +76,7 @@ set `LLM_PROVIDER=offline`. Docker, phones through the tunnel, and troubleshooti
 ## In this folder
 
 - [`report.md`](report.md): the final report
-- slides: added after Session 12
-- `demo.mp4`: the recorded demo, added after Session 12
+- [`demo.mp4`](demo.mp4): the recorded demo, our backup if the live demo fails (#84)
 
 ## Where the evidence is
 
