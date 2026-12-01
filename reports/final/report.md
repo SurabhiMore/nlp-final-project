@@ -1,9 +1,11 @@
 # Echoes.ai: final report
 
-Draft, November 29 (#86). "Problem and users", "Product" (Saurabh, #84), "NLP method and evaluation"
-(Surabhi, #82), and "User evidence" (Kshiti, #83) are written. "Ethics and limitations" (Aditi, #85)
-is outlined. The finished report is 2 to 5 pages. The final numbers come from one run on the questions
-visitors write (#70, #82), with `openai/gpt-oss-120b`, the model in the demo.
+DATA/MSML 641, December 1, 2026. Pratham Bharati (Product), Saurabh Gujar (Engineering), Surabhi
+More (Data and evaluation), Kshiti Deshpande (Users and research) and Aditi Karanjkar (Operations).
+The final numbers come from `openai/gpt-oss-120b`, the model in the demo. On 30 questions that three
+people from outside the team wrote before they saw the app, grounded answer accuracy was 17 of 30
+(#82), against 62 of 64 on the held-out questions the team wrote (#72). Search is the main gap: on
+the visitors' questions it missed the right passage for 9 of the 20 that the sources can answer.
 
 ## Problem and users
 
@@ -58,6 +60,8 @@ model (#52). The T. rex can also roar on request: it says a short line, then pla
 
 Questions can be asked in Hindi, Marathi, Kannada and Spanish, and the answer comes back in the
 same language (#50, #63). Hindi and Spanish also work by voice, both asked and spoken back (#71).
+Spoken questions in those two languages were only tested with audio made by Kokoro, not with a
+person speaking them.
 Marathi and Kannada answers are shown as text only, because Kokoro has no voice for them. Visitors' audio is turned
 into text and never saved.
 
@@ -124,6 +128,11 @@ we could not host Whisper and Kokoro for free (#51, section 4.6 of
 `artifacts/images/system_architecture.png` is from the September design. It still shows a
 Hugging Face Space and audio streamed in one request, so the diagram above replaces it.
 
+Nobody from outside the team set it up from the README, so the outside setup test in our roadmap
+did not happen. Our own run on a fresh clone with nothing cached, using the offline stand-in instead
+of a model key, took about 2 minutes from clone to a spoken answer
+([setup dry run](../../artifacts/setup_dry_run.md)).
+
 In a rehearsal on November 23, with nothing else running, each step took about this long:
 
 | Step | Time |
@@ -132,8 +141,8 @@ In a rehearsal on November 23, with nothing else running, each step took about t
 | Answer text | 0.5 to 1.4 s |
 | First spoken sentence | 0.4 to 0.6 s more |
 
-Asking questions back to back hits Groq's free-tier limit per minute, and answers then took 10 to
-21 s ([demo script](../../artifacts/demo_script.md)).
+Asking questions back to back hits Groq's free-tier limit per minute, and answers then took 15 to
+20 s to appear ([demo script](../../artifacts/demo_script.md)).
 
 ## NLP method and evaluation
 
@@ -150,7 +159,7 @@ Echoes.ai is built as a retrieval-augmented generation (RAG) pipeline with stric
   - *Quote checker (`pipeline/quotes.py`, #42):* Evaluated on 92 quotations from Van Gogh's letters to distinguish authentic quotes from altered or fabricated ones. On the 46-quote held-out test set, it reached an accuracy of 0.957, correctly labeling 100% of verbatim quotes and 0 fabricated quotes called verbatim ([results](../../eval/results/quotes_results.md)).
   - *Time-boundary check (`eval/eval_timecheck.py`, #43):* Uses spaCy entity extraction and Wikidata dates to identify anachronisms. It achieved 0.82 precision and 0.45 recall on 62 test questions ([results](../../eval/results/timecheck_results.md)), but produced false alarms on historical entities whose modern Wikidata records postdate 1890.
   - *Question classifier (`pipeline/classifier.py`, #52):* Rule-based short-circuit classifier deployed in `/ask`. Evaluated across 98 questions, it demonstrated 0 false blocks (100% precision on answerable questions), catching 4 of 4 off-topic questions instantly without consuming model tokens ([results](../../eval/results/classifier_results.md)).
-- **Curator analytics and multilingual support:** The curator analytics endpoint (`app/stats.py`) categorizes questions into 13 museum topics via keyword rules, achieving 0.848 accuracy (56 of 66) on held-out data and 29 of 30 on questions real visitors asked ([results](../../eval/results/topics_results.md), #61). In end-to-end multilingual evaluation across Spanish, Hindi, Marathi, and Kannada, language identification (`detect_language`) achieved 100% accuracy (24 of 24), and query translation (`translate_for_search`) enabled BM25 to retrieve English passages with 100% citation preservation ([results](../../eval/results/multilingual_results.md), #50, #63).
+- **Curator analytics and multilingual support:** The curator analytics endpoint (`app/stats.py`) categorizes questions into 13 museum topics via keyword rules, achieving 0.848 accuracy (56 of 66) on held-out data and 29 of 30 on the questions people asked in the Session 5, 7 and 8 user tests ([results](../../eval/results/topics_results.md), #61). In end-to-end multilingual evaluation across Spanish, Hindi, Marathi, and Kannada, language identification (`detect_language`) achieved 100% accuracy (24 of 24), and query translation (`translate_for_search`) enabled BM25 to retrieve English passages with 100% citation preservation ([results](../../eval/results/multilingual_results.md), #50, #63).
 
 ### North Star progression and fair evaluation
 
@@ -289,8 +298,8 @@ question in another language, but none of the three tried it.
   wants shorter answers to some questions. These go to the team as candidates for before demo day
   ([Session 12 results](../../artifacts/evidence/session12/)).
 
-**What people asked.** The 30 questions real visitors asked in the user tests are part of the topic
-tagging test for the curator page, and the rules tag 29 of them correctly
+**What people asked.** The 30 questions people asked in the Session 5, 7 and 8 user tests are part
+of the topic tagging test for the curator page, and the rules tag 29 of them correctly
 ([results](../../eval/results/topics_results.md), #61). The questions P8 to P10 wrote before using the
 app are the test set for the final numbers (#82), so nobody on the team wrote them.
 
