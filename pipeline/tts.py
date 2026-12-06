@@ -49,7 +49,7 @@ _DEVANAGARI_DANDA = re.compile(r"।\s*")
 _LANG_VOICE = {
     "en": None,   # caller picks the exhibit's configured voice
     "hi": "hf_alpha",
-    "es": "ef_dora",
+    "es": "em_alex",
     "mr": None,   # no Marathi voice in Kokoro
     "kn": None,   # no Kannada voice in Kokoro
 }

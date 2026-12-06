@@ -476,7 +476,7 @@ def test_speak_spanish_uses_spanish_voice(client, monkeypatch):
     assert response.status_code == 200
     assert response.content == b"RIFFfake_wav_spanish"
     assert len(synthesize_calls) == 1
-    assert synthesize_calls[0]["voice"] == "ef_dora"
+    assert synthesize_calls[0]["voice"] == "em_alex"
 
 
 def test_speak_marathi_returns_204(client):
