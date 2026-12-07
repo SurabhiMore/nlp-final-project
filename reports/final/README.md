@@ -1,6 +1,6 @@
 # Echoes.ai: talk to the exhibit
 
-Our final submission for DATA/MSML 641, December 1, 2026.
+Our final submission for DATA/MSML 641, December 8, 2026.
 
 ## What it is
 
@@ -39,11 +39,15 @@ answer, so search is the first thing to improve ([report](report.md)).
 
 ## Live link
 
-There is no permanent public link. We could not host Whisper and Kokoro for free: Docker Spaces on
-Hugging Face now need a paid plan, and the other free options either have too little memory or
-need a credit card (section 4.6 of [`artifacts/architecture.md`](../../artifacts/architecture.md)).
-We chose not to spend money, so we run it on a laptop. For phones, a free Cloudflare tunnel gives a temporary https link, and
-`scripts/generate_qr.py` makes the QR codes for it.
+https://echoes-ai-umd.northcentralus.cloudapp.azure.com
+
+It runs on a small Azure for Students virtual machine, paid for by the course credit, with HTTPS
+and a shared password. The password is there because anyone who can reach the site could use up
+the model's daily token limit, so ask the team for it. To save the credit, the machine is switched
+off when we are not using it. How it is deployed is in section 4.6 of
+[`artifacts/architecture.md`](../../artifacts/architecture.md). To run it yourself instead, follow
+the setup below; for phones, a free Cloudflare tunnel gives a temporary https link, and
+`scripts/generate_qr.py` makes the QR codes for any link.
 
 ## Set it up
 

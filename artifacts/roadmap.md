@@ -150,7 +150,7 @@ backup demo.
 
 ## Demo day (Sessions 13 and 14: December 1 and 8)
 
-Everything is due at 5:00pm on Tuesday December 1, whichever of the two days we present.
+Everything is due at 5:00pm on Tuesday December 8, whichever of the two days we present (the deadline moved from December 1).
 Nothing committed after that is graded. On `main`, in `reports/final/`:
 
 - `README.md`: a short summary, the live link and setup instructions
