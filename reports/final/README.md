@@ -41,6 +41,8 @@ answer, so search is the first thing to improve ([report](report.md)).
 
 https://echoes-ai-umd.northcentralus.cloudapp.azure.com
 
+Scan to open an exhibit (password needed). Plain page: [Van Gogh](qr-van-gogh.png), [T. rex](qr-t-rex.png). Animated page: [Van Gogh](qr-van-gogh-live.png), [T. rex](qr-t-rex-live.png).
+
 It runs on a small Azure for Students virtual machine, paid for by the course credit, with HTTPS
 and a shared password. The password is there because anyone who can reach the site could use up
 the model's daily token limit, so ask the team for it. To save the credit, the machine is switched
@@ -80,6 +82,7 @@ set `LLM_PROVIDER=offline`. Docker, phones through the tunnel, and troubleshooti
 ## In this folder
 
 - [`report.md`](report.md): the final report
+- [`qr-van-gogh.png`](qr-van-gogh.png), [`qr-t-rex.png`](qr-t-rex.png), [`qr-van-gogh-live.png`](qr-van-gogh-live.png), [`qr-t-rex-live.png`](qr-t-rex-live.png): QR codes for the live link, for the plain and the animated page
 - [`demo.mp4`](demo.mp4): the recorded demo, our backup if the live demo fails (#84)
 
 ## Where the evidence is
