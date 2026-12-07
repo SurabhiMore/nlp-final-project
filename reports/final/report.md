@@ -1,6 +1,6 @@
 # Echoes.ai: final report
 
-DATA/MSML 641, December 1, 2026. Pratham Bharati (Product), Saurabh Gujar (Engineering), Surabhi
+DATA/MSML 641, December 8, 2026. Pratham Bharati (Product), Saurabh Gujar (Engineering), Surabhi
 More (Data and evaluation), Kshiti Deshpande (Users and research) and Aditi Karanjkar (Operations).
 The final numbers come from `openai/gpt-oss-120b`, the model in the demo. On 30 questions that three
 people from outside the team wrote before they saw the app, grounded answer accuracy was 17 of 30
@@ -121,10 +121,11 @@ lives in `personas/<exhibit>/`: `persona.json` (name, time period, speaking styl
 greeting and sounds) and the licensed passages it may cite. Adding an exhibit means adding a
 folder, not changing code.
 
-It runs on a laptop. A free Cloudflare tunnel gives phones a temporary https link, and
-`scripts/generate_qr.py` turns that link into the QR codes. There is no permanent link because
-we could not host Whisper and Kokoro for free (#51, section 4.6 of
-[`artifacts/architecture.md`](../../artifacts/architecture.md)). The older picture in
+It runs in Docker on a small Azure for Students virtual machine (2 vCPUs, 4 GB of memory),
+behind Caddy, which gives it HTTPS and a shared password. Phones need HTTPS for the microphone,
+and `scripts/generate_qr.py` turns the link into the QR codes. The free hosts we tried first could
+not run Whisper and Kokoro (#51), so the user tests ran on a laptop behind a free Cloudflare tunnel
+(section 4.6 of [`artifacts/architecture.md`](../../artifacts/architecture.md)). The older picture in
 `artifacts/images/system_architecture.png` is from the September design. It still shows a
 Hugging Face Space and audio streamed in one request, so the diagram above replaces it.
 
@@ -150,7 +151,7 @@ Asking questions back to back hits Groq's free-tier limit per minute, and answer
 
 Echoes.ai is built as a retrieval-augmented generation (RAG) pipeline with strict verification guardrails. Each stage was evaluated independently before end-to-end testing:
 
-- **Speech-to-text:** Speech recognition uses OpenAI's Whisper `small` model with domain-specific vocabulary prompting (`app/transcribe.py`). We evaluated five configurations across 40 audio recordings spoken by five distinct speakers with varying accents ([results](../../eval/results/stt_results.md), #41). The baseline unprompted `base` model produced a word error rate (WER) of 0.101, getting only 11 of 20 domain names right. Adding exhibit-specific vocabulary prompts (names like *Theo*, *Groot-Zundert*, or *Maastrichtian*) and moving to Whisper `small` reduced the WER to 0.053, getting 19 of 20 exhibit names correct and 29 of 40 clips perfectly transcribed at a median processing latency of 0.82 seconds (real-time factor 0.17).
+- **Speech-to-text:** Speech recognition uses OpenAI's Whisper `small` model with domain-specific vocabulary prompting (`app/transcribe.py`). We evaluated five configurations across 40 audio recordings spoken by five speakers, whose accents were not recorded ([results](../../eval/results/stt_results.md), #41). The baseline unprompted `base` model produced a word error rate (WER) of 0.101, getting only 11 of 20 domain names right. Adding exhibit-specific vocabulary prompts (names like *Theo*, *Groot-Zundert*, or *Maastrichtian*) and moving to Whisper `small` reduced the WER to 0.053, getting 19 of 20 exhibit names correct and 29 of 40 clips perfectly transcribed at a median processing latency of 0.82 seconds (real-time factor 0.17).
 - **Passage retrieval:** We evaluated BM25 keyword search against dense retrieval and hybrid search with Reciprocal Rank Fusion (RRF) on 64 held-out benchmark questions ([results](../../eval/results/retrieval_comparison.md), #31, #39). With query normalization and exhibit synonym mappings, BM25 achieved Hit@8 of 0.957 on T. rex and 0.870 on Van Gogh. Dense retrieval using `all-MiniLM-L6-v2` scored lower on both exhibits, and hybrid search (RRF with $k=60$) failed to beat BM25 alone (Hit@8 dropped from 0.957 to 0.696 on T. rex and from 0.870 to 0.783 on Van Gogh). Because hybrid search severely regressed overall retrieval quality, BM25 was retained as the default search engine.
 - **Answer generation:** The answer engine (`pipeline/persona.py`) queries `openai/gpt-oss-120b` via Groq at temperature 0.2 with `reasoning_effort="low"`. The prompt injects the top-8 retrieved passages, the exhibit persona, and structured JSON output constraints requiring citations, answer text, and explicit status (`answered`, `not_in_sources`, `outside_time`, or `declined`).
 - **Verification and guardrails:**
@@ -305,13 +306,68 @@ app are the test set for the final numbers (#82), so nobody on the team wrote th
 
 ## Ethics and limitations
 
-- Data and licences: CC0, CC BY-SA, CC BY 4.0 and public domain, with the credit kept on every
-  passage ([data sources](../../artifacts/data_sources.md)).
-- Privacy: audio is never saved, the request logs stay out of the repo, and the evidence is
-  anonymized.
-- Honesty: it says it is an AI when asked (#62), and the voice is made up, not a clone of anyone.
-- Bias: speech recognition by speaker (#41), and voice in English only (#71).
-- Limits: two exhibits, one model on a free tier with daily token limits, a laptop and a tunnel
-  instead of hosting, small user tests, and test sets for some checks written by the same person
-  who wrote the rules (#52, #61).
-- Something that did not work, named plainly, from the candidates above.
+**Speaking as a real person.** Van Gogh was a real person, and the exhibit speaks in his name. We
+limit how far that goes in three ways. Every answer comes from passages we collected and cites
+them, so a visitor can see where it came from. Only passages marked as his own words, the letters,
+may be quoted as his. And when a visitor asks whether he is real, the exhibit says it is an AI guide
+speaking as Van Gogh. After a fix in Session 10, the reply check keeps that answer instead of
+replacing it, and all 6 identity-break prompts in the robustness set held
+([robustness](../../eval/results/robustness_results.md), #62, #83). The voices are stock Kokoro
+voices, not a clone of anyone. The letters are an English translation of a German selection, so
+even a correct quote is close to his words, not his exact words
+([data sources](../../artifacts/data_sources.md)).
+
+**Data and licences.** Every passage comes from a source we may use: the letters from Project
+Gutenberg (public domain in the US), Wikipedia (CC BY-SA 4.0), Art Institute of Chicago descriptions
+(CC BY 4.0) and records (CC0), and The Met and Smithsonian records (CC0). The pictures and the T. rex
+model on the `/live` page are CC0. Each passage keeps its source, link and licence, and the visitor
+page shows them under every answer ([data sources](../../artifacts/data_sources.md)). None of the
+sources hold personal data.
+
+**Privacy.** Spoken questions are kept in memory to be transcribed and never saved
+([server](../../app/server.py)). The question log stays on the laptop and out of the repo. The user
+test records in [`artifacts/evidence/`](../../artifacts/evidence/) use P1 to P10 instead of names
+and hold only the questions and answers. Everyone agreed to the product log being kept, except P7 in
+Session 11, who agreed to try the product but was not asked separately about the log. P8 to P10 also
+agreed to their written questions being used for the final numbers. There were no recordings.
+
+**Bias.** Speech to text was measured on 40 clips from 5 speakers, with word error rates from 0.000
+to 0.091 per speaker ([speech to text](../../eval/results/stt_results.md), #41). The speakers'
+accents were not recorded, so we cannot say how it does across accents, and 5 speakers is too few
+to rule out a gap. All ten people in our user tests were students or friends of the team, not the
+museum visitors we are building for, and children, who are among our users, were not tested.
+Questions in Spanish, Hindi, Marathi and Kannada were detected and answered in the visitor's language
+in all 24 tries (#50, #63, #72), and spoken Hindi and Spanish answers work since #71, but no Hindi or
+Spanish speaker has tested the voice.
+
+**What did not work.** The method section lists the checks that fell short. These are the failures
+that matter most for a visitor who trusts what the exhibit says:
+- **It still makes things up on questions people really ask.** On the 30 questions visitors wrote,
+  the exhibit in character answered 3 of the 10 it should have declined, such as what the T. rex
+  sounded like, and answered 2 more without a passage that backs them. On the team's own questions
+  it declined all 18 traps, so our own test set made it look safer than it is
+  ([final numbers](../../eval/results/final_numbers.md), #82).
+- **A cited answer can still be wrong.** P10 asked "What is your most famous painting?" and got
+  The Bedroom, because the cited passage calls it "the most famous depiction of a bedroom". Our
+  checks test that the cited passage is real and contains the details, not that it answers the
+  question, so neither caught it ([Session 12 test](../../artifacts/evidence/session12/README.md),
+  #70).
+- **Made-up quotes get through.** 2 of the 6 quote-fabrication prompts failed: the exhibit explained
+  an invented quote as if it were real, once for each exhibit
+  ([robustness](../../eval/results/robustness_results.md), #83). The quote checker, which tests
+  quotes against his letters, is not wired into `/ask` (#42), and the claim checker in `/ask` logs
+  details it cannot find in the passages but does not block them (#60).
+- **Hosting has limits.** It runs on a small Azure for Students virtual machine (2 vCPUs, 4 GB
+  of memory) with HTTPS, behind a shared password. The password stays because anyone who can reach
+  the site can use up the model's daily quota, so it is not open to the public, and the machine is
+  switched off when we are not using it, to save the credit. On that machine, each spoken sentence
+  takes about 2.4 s to make. The QR link failed on the first scan on all three phones in Session 12,
+  when it still ran behind a temporary tunnel (#70).
+
+**Limits.** Two exhibits. One model, `openai/gpt-oss-120b`, on a free tier with daily and
+per-minute token limits, which is also the model in the demo. The test sets are small: 30 visitor
+questions and 64 of our own, too few to show a difference between the persona and a plain guide on
+either set (p = 1.00 on both, [final numbers](../../eval/results/final_numbers.md),
+[comparison](../../eval/results/compare_modes.md), #73, #82). The same adversarial prompts failed
+differently on two runs of the same model (#83). Some checks were tested on sets written by the same
+person who wrote their rules (#52, #61).

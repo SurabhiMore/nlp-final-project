@@ -360,7 +360,7 @@ For the Van Gogh pilot, available Kokoro preset voices will be audited in Sessio
 
 **API Engine:** FastAPI (Python 3.10+)
 **Containerisation:** Docker (see `Dockerfile` at the repo root)
-**Deployment status:** Local only — see decision note below.
+**Deployment status:** An Azure for Students virtual machine, behind Caddy with HTTPS and a password (see "Azure deployment" below). The user tests ran locally behind a Cloudflare tunnel.
 
 #### Deployment decision
 
@@ -383,6 +383,24 @@ This decision is documented here so the rationale is clear in the final report.
 The `Dockerfile` at the repo root is complete and tested. Any team member can build and
 run a fully containerised version locally. If the project were to continue beyond the
 course, a paid container host (such as Fly.io or a paid HF Space) would be the recommended next step.
+
+#### Azure deployment
+
+The course's Azure for Students credit ($100, no credit card) turned out to cover a small virtual
+machine, so the product now runs there:
+
+- **Machine:** Ubuntu 24.04, `Standard_B2als_v2` (2 vCPUs, 4 GB of memory) in North Central US,
+  the region where the student subscription allowed an x64 size, with a 64 GB Standard SSD and a
+  4 GB swap file. Whisper and Kokoro together use about 2.7 GB.
+- **App:** the `Dockerfile` above, run with `--restart unless-stopped` and published on
+  `127.0.0.1:7860` only, so it is reachable only through Caddy. The model cache is kept in a Docker
+  volume, so a restart does not download the models again.
+- **HTTPS and password:** Caddy, with a free Let's Encrypt certificate for the VM's Azure DNS name
+  and HTTP basic authentication. The password hash uses bcrypt cost 8: at Caddy's default cost,
+  each file the page loads took about 1.1 s to check on this machine, and cost 8 takes about 0.05 s.
+- **Cost control:** a separate Groq key for the server, a monthly budget alert, and auto-shutdown
+  every night. The machine is started only for demos and tests.
+- **Speed:** about 2.4 s to make each spoken sentence, a little slower than on a laptop.
 
 #### Running locally with HTTPS (for phone-based user tests)
 
