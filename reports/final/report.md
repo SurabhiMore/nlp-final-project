@@ -129,8 +129,8 @@ not run Whisper and Kokoro (#51), so the user tests ran on a laptop behind a fre
 `artifacts/images/system_architecture.png` is from the September design. It still shows a
 Hugging Face Space and audio streamed in one request, so the diagram above replaces it.
 
-Nobody from outside the team set it up from the README, so the outside setup test in our roadmap
-did not happen. Our own run on a fresh clone with nothing cached, using the offline stand-in instead
+A person from outside the team (P11) set it up from the README on a MacBook Air M4 with macOS 26,
+and it worked for them. Our own earlier run on a fresh clone with nothing cached, using the offline stand-in instead
 of a model key, took about 2 minutes from clone to a spoken answer
 ([setup dry run](../../artifacts/setup_dry_run.md)).
 
