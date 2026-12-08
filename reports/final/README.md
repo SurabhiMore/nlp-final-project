@@ -82,7 +82,7 @@ set `LLM_PROVIDER=offline`. Docker, phones through the tunnel, and troubleshooti
 ## In this folder
 
 - [`report.md`](report.md): the final report
-- [`slides.pptx`](slides.pptx): the slides for the demo
+- [`slides.pdf`](slides.pdf): the slides for the demo
 - [`qr-van-gogh-live.png`](qr-van-gogh-live.png), [`qr-t-rex-live.png`](qr-t-rex-live.png): QR codes for the live link, one per exhibit
 - [`demo.mp4`](demo.mp4): the recorded demo, our backup if the live demo fails (#84)
 

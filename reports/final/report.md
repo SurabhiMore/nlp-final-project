@@ -1,7 +1,7 @@
 # Echoes.ai: final report
 
-DATA/MSML 641, December 8, 2026. Pratham Bharati (Product), Saurabh Gujar (Engineering), Surabhi
-More (Data and evaluation), Kshiti Deshpande (Users and research) and Aditi Karanjkar (Operations).
+DATA/MSML 641, December 8, 2026. Pratham Bharati (Developer, Product), Saurabh Gujar (Developer, Engineering), Surabhi
+More (Developer, Data and evaluation), Kshiti Deshpande (Developer, Users and research) and Aditi Karanjkar (Developer, Operations).
 The final numbers come from `openai/gpt-oss-120b`, the model in the demo. On 30 questions that three
 people from outside the team wrote before they saw the app, grounded answer accuracy was 17 of 30
 (#82), against 62 of 64 on the held-out questions the team wrote (#72). Search is the main gap: on
