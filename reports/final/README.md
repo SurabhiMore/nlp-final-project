@@ -79,6 +79,17 @@ Start it with `uvicorn app.server:app` and open http://localhost:8000. To try it
 set `LLM_PROVIDER=offline`. Docker, phones through the tunnel, and troubleshooting are in the
 [main README](../../README.md).
 
+Good to know:
+
+- **No Python 3.12?** On a Mac, `brew install python@3.12`. On Windows, use `py -3.12 -m venv .venv`,
+  `.venv\Scripts\activate` and `copy .env.example .env` instead.
+- **The first question is slow.** The first spoken question downloads Whisper and the first answer
+  downloads the Kokoro voice, a few hundred MB in all. After that it is fast.
+- **Keep the folder path short.** If the server stops the first time it speaks with an espeak error
+  about `phontab`, the path is too long for espeak-ng: clone into a shorter folder.
+- **Hindi and Spanish voices** need `espeak-ng` (`brew install espeak-ng` or
+  `sudo apt-get install -y espeak-ng`). English works without it.
+
 ## In this folder
 
 - [`report.md`](report.md): the final report
