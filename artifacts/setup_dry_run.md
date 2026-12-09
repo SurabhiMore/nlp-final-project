@@ -1,7 +1,7 @@
 # Setup dry run
 
-Can someone get Echoes.ai running from the README alone? Part of #74. This is a dry run by the
-team, not the setup test with a person from outside the team, which #74 still needs.
+Can someone get Echoes.ai running from the README alone? Part of #74. Run 1 is a dry run by the
+team; run 2, at the end, is the setup test by a person from outside the team that #74 asked for.
 
 ## How it was run
 
@@ -51,3 +51,8 @@ This run, with the fixed README, found no new problems.
 - A person who does not know the project, which is what #74 asks for
 - Answers from a real model, since there was no key
 - Windows and Linux, and the Docker option
+
+## Run 2: a person from outside the team (P11)
+
+December 8, by P11, a person from outside the team, on a MacBook Air M4 with macOS 26. P11
+followed the setup steps in the README, and the product worked for them.

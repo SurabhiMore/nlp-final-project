@@ -31,11 +31,11 @@ answer, so search is the first thing to improve ([report](report.md)).
 
 | Name | Role |
 |---|---|
-| Pratham Bharati | Product |
-| Saurabh Gujar | Engineering |
-| Surabhi More | Data and evaluation |
-| Kshiti Deshpande | Users and research |
-| Aditi Karanjkar | Operations |
+| Pratham Bharati | Developer, Product |
+| Saurabh Gujar | Developer, Engineering |
+| Surabhi More | Developer, Data and evaluation |
+| Kshiti Deshpande | Developer, Users and research |
+| Aditi Karanjkar | Developer, Operations |
 
 ## Live link
 
@@ -79,9 +79,21 @@ Start it with `uvicorn app.server:app` and open http://localhost:8000. To try it
 set `LLM_PROVIDER=offline`. Docker, phones through the tunnel, and troubleshooting are in the
 [main README](../../README.md).
 
+Good to know:
+
+- **No Python 3.12?** On a Mac, `brew install python@3.12`. On Windows, use `py -3.12 -m venv .venv`,
+  `.venv\Scripts\activate` and `copy .env.example .env` instead.
+- **The first question is slow.** The first spoken question downloads Whisper and the first answer
+  downloads the Kokoro voice, a few hundred MB in all. After that it is fast.
+- **Keep the folder path short.** If the server stops the first time it speaks with an espeak error
+  about `phontab`, the path is too long for espeak-ng: clone into a shorter folder.
+- **Hindi and Spanish voices** need `espeak-ng` (`brew install espeak-ng` or
+  `sudo apt-get install -y espeak-ng`). English works without it.
+
 ## In this folder
 
 - [`report.md`](report.md): the final report
+- [`slides.pdf`](slides.pdf): the slides for the demo
 - [`qr-van-gogh-live.png`](qr-van-gogh-live.png), [`qr-t-rex-live.png`](qr-t-rex-live.png): QR codes for the live link, one per exhibit
 - [`demo.mp4`](demo.mp4): the recorded demo, our backup if the live demo fails (#84)
 
